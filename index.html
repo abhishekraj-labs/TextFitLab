@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>TextFitLab — Translation review</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="catalog.js"></script>
+<script defer src="review.js"></script>
+</head>
+<body>
+<header><strong><span aria-hidden="true">↔</span> TextFitLab</strong>
+<small>Offline translation review</small></header>
+<main>
+<section class="intro">
+  <div><h1>Will it fit?</h1><p>Check label widths, missing strings and placeholders before shipping a translation.</p></div>
+  <button id="demo">Load example</button>
+</section>
+<div class="grid">
+  <section class="controls" aria-label="Translation settings">
+    <div class="field"><label for="source">Source JSON</label><label class="file">Choose file<input type="file" accept=".json" data-for="source" aria-label="Choose source"></label></div>
+    <textarea id="source" rows="8" spellcheck="false"></textarea>
+    <div class="field"><label for="target">Translation JSON</label><label class="file">Choose file<input type="file" accept=".json" data-for="target" aria-label="Choose translation"></label></div>
+    <textarea id="target" rows="8" spellcheck="false"></textarea>
+    <label for="budget">Label width <output id="px" for="budget"></output></label>
+    <input id="budget" type="range" min="60" max="320" step="5" value="155">
+    <div class="field">
+      <label>Font size <select id="size"><option>14</option><option selected>16</option><option>18</option><option>20</option></select></label>
+      <label>Direction <select id="dir"><option>auto</option><option>rtl</option><option>ltr</option></select></label>
+    </div>
+    <p>Single line · system font · width excludes padding. Placeholders are measured literally.</p>
+  </section>
+  <section class="results" aria-label="Results">
+    <div class="toolbar"><h2 id="count" aria-live="polite">Checking strings</h2><button id="save">Export JSON ↓</button></div>
+    <div class="filters">
+      <select id="filter" aria-label="Filter results"><option value="all">All strings</option><option value="review">Needs review</option><option value="overflow">Too wide</option><option value="placeholders">Placeholders</option><option value="keys">Missing or extra</option><option value="ok">Fits</option></select>
+      <input type="search" id="search" placeholder="Find a key or phrase" aria-label="Search results">
+    </div>
+    <p id="error" role="alert"></p>
+    <div id="rows"></div>
+  </section>
+</div>
+<footer>TextFitLab · Files stay in this tab. Exports include source and translated strings.</footer>
+</main>
+</body>
+</html>
